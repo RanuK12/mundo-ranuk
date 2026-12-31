@@ -1,0 +1,26 @@
+# Runtime data & local state
+*.db
+*.db-shm
+*.db-wal
+*.db.*
+historia.csv*
+backups/
+*.ranukworld.json.gz
+*.pid
+*.log
+*.bak*
+*.nocargo*
+
+# Secrets & environment
+.env
+*.env
+telegram_config.json
+secrets/
+
+# Python / OS / Tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

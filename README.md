@@ -1,0 +1,149 @@
+# 🌍 Mundo Ranuk v5.0
+
+**Simulación civilizatoria emergente y no-determinista 2D/3D** con IA híbrida, crónica milenaria, **menú interactivo moderno en Telegram**, **Telegram Mini App móvil** y **backups portables** pensados para sobrevivir a cualquier reinicio o migración de PC.
+
+> Diseñado para correr 24/7 en local sobre Python estándar (SQLite WAL + SSE) con coste operativo **$0.00**.
+
+---
+
+## 📸 Capturas en Vivo (Año 11,568 · 116 siglos archivados)
+
+| Atlas Vectorial 2D | Mundo 3D (Three.js) |
+| :---: | :---: |
+| ![Atlas 2D de Mundo Ranuk](docs/screenshots/atlas-2d.png) | ![Vista 3D de Mundo Ranuk](docs/screenshots/mundo-3d.png) |
+
+| Archivo Histórico (`/historia`) | Telegram Mini App (`/miniapp`) |
+| :---: | :---: |
+| ![Archivo Histórico de Mundo Ranuk](docs/screenshots/archivo-historia.png) | ![Telegram Mini App móvil](docs/screenshots/miniapp-mobile.png) |
+
+---
+
+## ✨ Novedades y Características v5.0
+
+- **Arquitectura modular (`ranuk_world/sim/`):**
+  - `ecology.py` — 4 estaciones reales (🌸 Primavera, ☀️ Verano, 🍂 Otoño, ❄️ Invierno) que modulan clima, cosechas y paletas visuales 2D/3D.
+  - `society.py` — Interacciones sociales cara a cara con burbujas en vivo (`💬 charla`, `🪙 trueque`, `❤️ romance`, `⚔️ disputa`, `✨ asombro`) y vínculos persistentes.
+  - `world_objects.py` — Objetos vivos clickeables persistentes: barcos mercantes, globos aerostáticos, obeliscos rúnicos, géiseres termales, campamentos nómadas y cráteres explorables con expediciones y reliquias.
+  - `beings.py` — Manadas cohesionadas, migración estacional de aves y bestias míticas raras con aura dorada.
+  - `politics.py` — Estado vivo por ciudad (población local, facción dominante, nivel arquitectónico medio, guerras, visitantes planares y anomalías).
+- **Motor emergente no-determinista:** entropía real (CSPRNG), arcos narrativos multi-etapa, eventos lógicos/absurdos/cósmicos, megadesastres naturales, **Visitantes de Otro Plano**, oráculo cuántico Monte Carlo (`quantum_sim.py`), aprendizaje EMA (`aprendizaje.py`) y **El Hacedor** (`demiurge.py`).
+- **Libro de Siglos y Crónica Milenaria (`/historia`):** capítulos históricos permanentes (`historia_capitulos`), exportación Markdown `.md`, Salón de Personajes con biografías IA y 5 reportes HTML listos para Telegram (`linea_tiempo`, `milenio` últimos 1,000 años, `autoridad`, `lugares` y `dossier` completo en 3 mensajes).
+- **Menú Interactivo de Telegram (`ranuk_world/tg_menu.py`):**
+  - **Quick-Dock persistente** (`ReplyKeyboardMarkup`) con acceso directo a `🌍 Menú Mundo`, `📱 Mapa Vivo` (botón nativo `web_app` cuando hay HTTPS), `🔥 Últ. 1000 Años`, `👑 Autoridad`, `🗺 Por Lugar` y `⚡ Poderes`.
+  - **Hub inline con 5 sub-vistas** editables *in-place* (`home`, `historia`, `mundo`, `poderes`, `control`).
+  - Barra rápida de 1 fila adjunta automáticamente a las alertas importantes.
+- **Telegram Mini App (`/miniapp`):** interfaz móvil táctil (pan, pinch-zoom, tap), toggle 2D/3D, validación oficial **HMAC-SHA256** de `initData`, `HapticFeedback`, `BackButton`, y túnel HTTPS opcional supervisado con `cloudflared` + registro automático de `setChatMenuButton`.
+- **Supervivencia y Migración de PC (`persistence.py` + `migrate_pc.py`):**
+  - Backups automáticos `.ranukworld.json.gz` cada 25 años y al apagar (escritura atómica + SHA-256 + exclusión estricta de claves sensibles).
+  - Auto-recuperación automática si la base SQLite falta o se pierde tras un reinicio/migración.
+  - Exportación e importación directa desde la web (**Capas → 💾 Backup Portable**) o desde CLI.
+
+---
+
+## 🏗 Arquitectura
+
+```mermaid
+flowchart LR
+    SIM["Simulacion (Hilo Único)<br/>world.py + sim/*"] --> DB[("SQLite WAL<br/>estado / cronica / historia")]
+    SIM --> SSE["HTTP + SSE<br/>server.py :9000"]
+    SIM --> BK["Backups Portables<br/>.ranukworld.json.gz"]
+    SSE --> UI2D["Atlas 2D<br/>mundo_vector.js + v5_layers.js"]
+    SSE --> UI3D["Mundo 3D<br/>mundo3d.js + objects3d/fx3d.js"]
+    SSE --> HIST["Archivo Histórico<br/>/historia"]
+    SSE --> MINI["Telegram Mini App<br/>/miniapp (HMAC initData)"]
+    SSE --> TGM["Menú Interactivo TG<br/>tg_menu.py + Quick-Dock"]
+    TGM --> TG["Telegram Bot API"]
+    CF["cloudflared HTTPS<br/>tg_webapp.py"] --> MINI
+```
+
+---
+
+## 🚀 Inicio Rápido
+
+```bash
+git clone https://github.com/RanuK12/mundo-ranuk.git
+cd mundo-ranuk
+python3 -m ranuk_world.server
+```
+
+Luego abrí en tu navegador:
+- **Atlas 2D / 3D:** `http://127.0.0.1:9000/`
+- **Archivo Histórico:** `http://127.0.0.1:9000/historia`
+- **Mini App móvil:** `http://127.0.0.1:9000/miniapp`
+- **Estadísticas y gráficos:** `http://127.0.0.1:9000/stats`
+
+### Variables de entorno opcionales
+
+| Variable | Uso |
+| :--- | :--- |
+| `TG_BOT_TOKEN` | Token del bot de Telegram (requerido solo para envíos/menú/HMAC) |
+| `TG_CHAT_ID` | ID del chat privado destinatario |
+| `RANUK_WORLD_PUBLIC_URL` | URL HTTPS pública opcional para la Mini App (alternativa a `cloudflared`) |
+| `RANUK_WORLD_URL` | Base URL usada por `tg_menu.py` (por defecto `http://127.0.0.1:9000`) |
+
+---
+
+## 🎛 Menú Interactivo de Telegram & Mini App
+
+1. **Enviar el menú completo (Quick-Dock persistente + Hub inline):**
+   ```bash
+   python3 -m ranuk_world.tg_menu --send-hub --send-dock
+   ```
+   También disponible desde el panel web en **Telegram → 🎛 Enviar Menú Interactivo + Quick-Dock**.
+
+2. **Activar la Mini App HTTPS (requiere `cloudflared` instalado):**
+   - Desde la web: **Telegram → 📱 Telegram Mini App → 🌐 Activar Túnel**.
+   - Desde Telegram: tocá **🌐 Activar Mapa Mini App (HTTPS)** en el menú principal.
+   - El servidor registra automáticamente el **Menu Button** nativo de Telegram (`setChatMenuButton`) y recuerda si debe auto-arrancar tras un reinicio.
+
+3. **Ejecutar una acción desde bot/CLI:**
+   ```bash
+   python3 -m ranuk_world.tg_menu --action "mundo:milenio"
+   python3 -m ranuk_world.tg_menu --action "mundo:poder:visitante"
+   ```
+
+---
+
+## 💾 Migración a Otra PC
+
+```bash
+# 1) En la PC actual: exportar bundle portable (sin secretos)
+python3 -m ranuk_world.migrate_pc --export Mundo_Ranuk.ranukworld.json.gz
+
+# 2) En la nueva PC: importar el mundo + capítulos + biografías + aprendizaje
+python3 -m ranuk_world.migrate_pc --import Mundo_Ranuk.ranukworld.json.gz
+
+# 3) (macOS) Generar el LaunchAgent para arranque automático 24/7
+python3 -m ranuk_world.migrate_pc --install-launchd
+```
+
+---
+
+## 🔌 Endpoints Principales
+
+| Método | Ruta | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/healthz` | Estado del servidor y tick actual |
+| `GET` | `/api/state` | Snapshot completo (mapa, estación, objetos, interacciones, IA) |
+| `GET` | `/stream` | Stream SSE en tiempo real |
+| `GET` | `/api/resumen?seccion=...` | `linea_tiempo`, `milenio`, `autoridad`, `lugares`, `dossier` |
+| `GET` | `/api/history/book` · `/api/history/export.md` | Libro de Siglos y descarga Markdown |
+| `POST` | `/api/telegram/menu` | Envía el Quick-Dock/Hub inline o ejecuta un callback `mundo:*` |
+| `POST` | `/api/tg/auth` | Validación HMAC-SHA256 de Telegram `initData` |
+| `GET/POST` | `/api/tg/webapp/status` · `/api/tg/webapp/tunnel` | Estado y control del túnel HTTPS `cloudflared` |
+| `GET/POST` | `/api/backup/status` · `/api/backup/now` · `/api/backup/export` · `/api/backup/import` | Gestión de respaldos portables `.ranukworld.json.gz` |
+
+---
+
+## 🧪 Tests
+
+```bash
+pip install -r requirements.txt
+pytest ranuk_world/tests/test_mundo_v4.py ranuk_world/tests/test_mundo_v5.py ranuk_world/tests/test_geologia_cadenas.py ranuk_world/tests/test_quantum_mitico.py -q
+```
+
+---
+
+## 📄 Licencia
+
+Distribuido bajo licencia **MIT**. Ver [LICENSE](LICENSE).
