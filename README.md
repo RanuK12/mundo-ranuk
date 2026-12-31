@@ -1,12 +1,30 @@
-# 🌍 Mundo Ranuk v5.0
+# 🌍 Mundo Ranuk v7.0
 
-**Simulación civilizatoria emergente y no-determinista 2D/3D** con IA híbrida, crónica milenaria, **menú interactivo moderno en Telegram**, **Telegram Mini App móvil** y **backups portables** pensados para sobrevivir a cualquier reinicio o migración de PC.
+**Simulación civilizatoria emergente y no-determinista 2D/3D** en un gran mundo expandido (**96×60**) con **estaciones anómalas**, **deterioro arquitectónico y reconstrucción post-guerra**, **clanes sociales**, **comercio pesquero y balanza comercial**, **desigualdad tecnológica por ciudad**, **genética/mutaciones/apareamientos**, **7 tipos de montañas minerales**, **mundo bajo tierra descubrible (Superficie ↔ Subsuelo)**, **mitos/efecto mariposa**, crónica milenaria, menú interactivo en Telegram y Mini App móvil.
 
-> Diseñado para correr 24/7 en local sobre Python estándar (SQLite WAL + SSE) con coste operativo **$0.00**.
+> Diseñado para correr 24/7 en local sobre Python estándar (SQLite WAL + SSE) con coste operativo **$0.00**. Verificado con **293 tests automatizados** en pytest.
 
 ---
 
-## 📸 Capturas en Vivo (Año 11,568 · 116 siglos archivados)
+## 🔥 Novedades v7.0
+
+- **Gran Mundo `96×60` con migración sin pérdidas:** expansión automática desde saves `64×40` (centrando el continente histórico e incorporando océanos, archipiélagos y nuevas vetas minerales).
+- **Estaciones vivas y anómalas (`sim/ecology.py`):** 4 estaciones base + 6 estaciones propias de Ranuk (*Esporas Luminosas*, *Estío de Ceniza*, *Marea de Bruma Violeta*, *Escarcha de Cristal*, *Espejo Invertido*, *Calma Áurea*) y **frentes progresivos de transformación del mapa** (`avance_bosque`, `desertificacion`, `petrificacion`, `reverdecimiento`, `crecida_oasis`, `cicatriz_guerra`).
+- **7 tipos de montañas minerales:** `granito`, `basalto_volcanico`, `hierro_ocre`, `cobre_jade`, `oro_cuarzo`, `cristal_aeter` y `marmol_blanco` con coloración distinta en 3D y efecto real en tecnología, desgaste y minería.
+- **Deterioro, pátinas y reconstrucción post-guerra (`sim/architecture.py`):** edad, integridad (`0..100`), condiciones (`impecable` → `envejecido` → `desgastado` → `deteriorado` → `en_obra`), pátinas adquiridas (`musgoso`, `enredaderas`, `ceniciento`, `cristalino`, `dorado`, `encantado`, `torcido`, `renacido`), andamios visibles en 3D y brigadas que reconstruyen zonas destruidas tras las guerras.
+- **Genética, mutaciones, fauna marina y apareamientos (`sim/genetics.py`):** genomas heredables y 10 mutaciones para ciudadanos; especies marinas (`cardumen_plata`, `anguila_luminosa`, `cangrejo_coral`, `ballena_bruma`) y bestias oceánicas (`leviatan_abismal`, `kraken_coral`, `serpiente_marina`); apareamiento e **hibridación de especies nuevas**.
+- **Clanes, tecnología desigual, pesca, caza y comercio (`sim/clans_economy.py`):** 7+ clanes sociales (constructores, pescadores, mercaderes, mineros, cazadores, sabios, cultos raros), niveles tecnológicos independientes por ciudad (`Primitiva` → `Vanguardia`), pesca con amenazas de leviatán, caza ecológica y mercado dinámico con precios y `balanza_comercial`.
+- **Mundo bajo tierra descubrible (`sim/underground.py` + `static/js/v6/underground3d.js`):** mapa subterráneo `96×60` con niebla de guerra real, bocaminas/simas, grutas de cristal, ríos subterráneos, ruinas antiguas, hongos bioluminiscentes, magma y criaturas cavernarias, alternable al instante con `🌍 Sup.` ↔ `🕳️ Sub.` tanto en 2D como en 3D (`/api/underground`).
+- **Mitos y Efecto Mariposa (`sim/myths_crosstalk.py`):** leyendas emergentes con efectos reales y cadenas aleatorias que conectan todos los subsistemas entre sí.
+- **Suite masiva de pruebas:** 293 tests pasando (`test_simulacion_masiva_v7.py` con 222 casos parametrizados + `test_mundo_v4`, `test_mundo_v5`, `test_geologia_cadenas`, `test_quantum_mitico`).
+
+| Superficie 3D v7.0 (`96×60` + montañas minerales) | Subsuelo 3D descubrible (`underground3d.js`) |
+| :---: | :---: |
+| ![Superficie 3D v7.0](docs/screenshots/mundo-3d.png) | ![Subsuelo 3D v7.0](docs/screenshots/subsuelo-3d.png) |
+
+---
+
+## 📸 Capturas Adicionales (Año 11,590 · 116 siglos archivados)
 
 | Atlas Vectorial 2D | Mundo 3D (Three.js) |
 | :---: | :---: |
