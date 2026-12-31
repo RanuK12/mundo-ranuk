@@ -12,9 +12,17 @@
 | :---: | :---: |
 | ![Atlas 2D de Mundo Ranuk](docs/screenshots/atlas-2d.png) | ![Vista 3D de Mundo Ranuk](docs/screenshots/mundo-3d.png) |
 
-| Archivo Histórico (`/historia`) | Telegram Mini App (`/miniapp`) |
+| Archivo Histórico (`/historia`) | Telegram Mini App 3D (`/miniapp`) |
 | :---: | :---: |
-| ![Archivo Histórico de Mundo Ranuk](docs/screenshots/archivo-historia.png) | ![Telegram Mini App móvil](docs/screenshots/miniapp-mobile.png) |
+| ![Archivo Histórico de Mundo Ranuk](docs/screenshots/archivo-historia.png) | ![Telegram Mini App 3D móvil](docs/screenshots/miniapp-3d.png) |
+
+## 🎮 Motor 3D PBR & Físicas v6.0 (`ranuk_world/static/js/v6/`)
+
+- **Texturas procedurales PBR + IBL (`pbr_textures.js`):** mapas albedo, *bump*, *normal* y *roughness* generados al vuelo (mampostería, tejas, madera, mármol, paja, corteza, follaje, roca montañosa, nieve, adoquines y agua FBM multi-octava) con iluminación ambiental procedural vía `PMREMGenerator` y tone mapping `ACESFilmicToneMapping`.
+- **Terreno continuo esculpido (`terrain3d.js`):** *heightfield* suavizado con doble pasada Gaussiana, *splat-map* bilinear de biomas, costas orgánicas, océano físico (`MeshPhysicalMaterial` con `clearcoat` y olas Gerstner), montañas rocosas esculpidas, bosques multi-especie (pinos y robles sensibles al viento), y ríos/caminos adheridos a la pendiente.
+- **Modelados arquitectónicos PBR (`models3d.js`):** castillos, templos con cúpulas `LatheGeometry` doradas, torres/observatorios, molinos con aspas movidas por el viento, forjas, mercados, bibliotecas y casas multinivel con ventanas cálidas emisivas, chimeneas con humo y **sombras suaves `PCFSoftShadowMap`** centradas en la cámara.
+- **Motor de físicas (`physics3d.js`):** campo global de viento, flotabilidad hidrodinámica para barcos (heave/pitch/roll), partículas balísticas con gravedad/rebote real contra el terreno y sistema de resortes amortiguados (pop-in de construcción y ondas sísmicas en terremotos/erupciones).
+- **Calidad 3D adaptativa:** selector en vivo `✨ Ultra` / `⚡ Alto` / `📱 Fluido` en el dock 3D (guardado en `localStorage`).
 
 ---
 
